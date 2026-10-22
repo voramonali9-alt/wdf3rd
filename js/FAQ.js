@@ -1,23 +1,25 @@
-window.onload = function() {
-    var articles = document.querySelectorAll("main section article");
-    
-    for (var i = 0; i < articles.length; i++) {
-        var article = articles[i];
-        var question = article.querySelector("h3");
-        var answer = article.querySelector("p");
+/**
+ * Practical 4: Collapsible FAQ Accordion Component
+ * Subject: Web Development Frameworks (ITUE203) - Semester 3
+ */
 
-        answer.style.display = "none";
-        question.style.cursor = "pointer";
+document.addEventListener("DOMContentLoaded", function () {
+    const faqQuestions = document.querySelectorAll(".faq-question");
 
-        question.onclick = function(e) {
-            var clickedQuestion = e.currentTarget;
-            var myAnswer = clickedQuestion.nextElementSibling;
-            
-            if (myAnswer.style.display === "none") {
-                myAnswer.style.display = "block";
-            } else {
-                myAnswer.style.display = "none";
+    faqQuestions.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const faqItem = this.parentElement;
+            const isActive = faqItem.classList.contains("active");
+
+            // Close all open items (accordion behavior)
+            document.querySelectorAll(".faq-item").forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            // If the clicked item was not active, open it
+            if (!isActive) {
+                faqItem.classList.add("active");
             }
-        };
-    }
-};
+        });
+    });
+});
